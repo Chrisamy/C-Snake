@@ -1,5 +1,6 @@
 #include "Grille.h"
 
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -95,7 +96,7 @@ void Grille_redessiner(struct Grille * G)
 			
 		}
 		printf("\33[45m  \33[00m");
-		printf("\n");
+		printf("\33[E");
 	}
 	
 }
@@ -105,6 +106,18 @@ void Grille_redessiner(struct Grille * G)
 //Fonction qui remplit la grille renseignée avec un serpent
 void Grille_remplir_serpent(struct Grille * G, struct serpent * snake)
 {
-	
+	if( (snake->x>= 0) && (snake->x < G->n) && (snake->y >= 0) && (snake->y < G->m) )
+	{
+		sprintf(G->tab[snake->x][snake->y], "\33[%dm  ", snake->sections->premier->couleur);	
+	}
+
+
+	 //A COMPLETER, TETE UNIQUEMENT POUR L'INSTANT
+
+
+
+
+
+	return;
 }
 

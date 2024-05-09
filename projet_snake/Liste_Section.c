@@ -5,21 +5,24 @@
 
 /* Alloue sur le tas de la mémoire pour un maillon de couleur renseignée */
 /* et renvoie l'adresse du maillon */
-struct maillon_s *maillon_creer (int taille, int couleur) 
+struct maillon *maillon_creer (int taille, int couleur) 
 {
-	struct maillon_s * res=malloc(sizeof(struct maillon_s));
-	res=NULL;
-	if(couleur>=41 || couleur<=47)
+	struct maillon * res=malloc(sizeof(struct maillon));
+	res->taille=taille;
+	if(couleur>=41 && couleur<=47)
 	{
-		res->taille=taille;
 		res->couleur=couleur;
-		res->suivant = NULL;
 	}	
+	else
+	{
+		res->couleur=0;
+	}
+	res->suivant = NULL;
 	return res;
 }
 
 /* Libère l'espace mémoire occupé sur le tas par le maillon d'adresse m */
-void maillon_detruire (struct maillon_s **m) 
+void maillon_detruire (struct maillon **m) 
 {
 
 	
@@ -35,9 +38,9 @@ void maillon_detruire (struct maillon_s **m)
 /* Alloue sur le tas de la mémoire pour une liste, */
 /* initialise cette liste à la liste vide */
 /* et renvoie l'adresse de la liste allouée */
-struct liste_s *liste_creer() 
+struct liste *liste_creer() 
 {
- 	struct liste_s *l = malloc(sizeof(struct liste_s));
+ 	struct liste *l = malloc(sizeof(struct liste));
  	
  	l->premier = NULL;
   	l->dernier = NULL;
@@ -48,21 +51,21 @@ struct liste_s *liste_creer()
 
 /** Teste si la liste est vide */
 /* renvoie un entier ≠ 0 si la liste d'adresse l est vide, 0 sinon */
-int liste_est_vide(const struct liste_s *l) 
+int liste_est_vide(const struct liste *l) 
 {
   	return (l->premier == NULL);
 }
 
 /** Renvoie le nombre de maillons dans la liste d'adresse l */
-int liste_longueur(const struct liste_s *l) 
+int liste_longueur(const struct liste *l) 
 {
   	return l->taille;
 }
 
 /* Affiche les valeurs de la liste d'adresse l */
-void liste_afficher(const struct liste_s *l) 
+void liste_afficher(const struct liste *l) 
 {
-  struct maillon_s *m;
+  struct maillon *m;
   
   for (m = l->premier; m != NULL; m = m->suivant) 
   {
@@ -73,7 +76,7 @@ void liste_afficher(const struct liste_s *l)
 }
 
 /* Insère le maillon d'adresse m au début de la liste d'adresse l */
-void liste_ajouter_maillon_debut(struct liste_s *l, struct maillon_s *m) 
+void liste_ajouter_maillon_debut(struct liste *l, struct maillon *m) 
 {
   	if (liste_est_vide(l)) 
   	{
@@ -86,7 +89,7 @@ void liste_ajouter_maillon_debut(struct liste_s *l, struct maillon_s *m)
 
 
 /* Insère le maillon d'adresse m à la fin de la liste d'adresse l */
-void liste_ajouter_maillon_fin(struct liste_s *l, struct maillon_s *m) 
+void liste_ajouter_maillon_fin(struct liste *l, struct maillon *m) 
 {
   	m->suivant = NULL;
   	
@@ -104,9 +107,9 @@ void liste_ajouter_maillon_fin(struct liste_s *l, struct maillon_s *m)
 /** Extrait le premier maillon de la liste d'adresse l */
 /* et renvoie l'adresse du maillon extrait */
 /** Renvoie NULL si la liste est vide */
-struct maillon_s *liste_extraire_maillon_debut(struct liste_s *l) 
+struct maillon *liste_extraire_maillon_debut(struct liste *l) 
 {
-  	struct maillon_s *m = l->premier;
+  	struct maillon *m = l->premier;
   	if (m != NULL) 
   	{
     		l->premier = m->suivant;
@@ -123,9 +126,9 @@ struct maillon_s *liste_extraire_maillon_debut(struct liste_s *l)
 /** Extrait le dernier maillon de la liste d'adresse l */
 /* et renvoie l'adresse du maillon extrait */
 /* Renvoie NULL si la liste est vide */
-struct maillon_s *liste_extraire_maillon_fin(struct liste_s *l) 
+struct maillon *liste_extraire_maillon_fin(struct liste *l) 
 {
-  	struct maillon_s *m = l->premier, *res;
+  	struct maillon *m = l->premier, *res;
   	if (m == NULL) 
   	{
   	  	return m; 
@@ -153,13 +156,13 @@ struct maillon_s *liste_extraire_maillon_fin(struct liste_s *l)
 }
 
 /** Libère l'espace mémoire occupé sur le tas par la liste et tous ses maillons */
-void liste_detruire(struct liste_s **l) 
+void liste_detruire(struct liste **l) 
 {
   	if (*l != NULL) 
   	{
     		while (!liste_est_vide(*l)) 
     	{
-      		struct maillon_s *m = liste_extraire_maillon_debut(*l);
+      		struct maillon *m = liste_extraire_maillon_debut(*l);
       		maillon_detruire(&m);
     	}
     		free(*l);

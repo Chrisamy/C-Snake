@@ -2,20 +2,22 @@
 #define _SERPENT_H
 #include "Liste_Section.h"
 
-struct serpent_s{
+struct serpent{
 	int x;
 	int y; //coordonnées de la tête du serpent
 	
-	struct liste_s * sections; //liste chaiînée des sections qui composent le serpent
+	struct liste * sections; //liste chaiînée des sections qui composent le serpent
 };
 
-//struct serpent_s * creer_serpent(int x, int y); 
-
 //Fonction qui crée un serpent en renseignant les coordonnées de sa tête et l'adresse de la liste de ses sections
-struct serpent_s * serpent_creer(int x, int y, struct liste_s * liste);
+struct serpent * serpent_creer(int x, int y);
 
 //Fonction qui détruit un serpent
-void serpent_detruire(struct serpent_s ** snake); 
+void serpent_detruire(struct serpent ** snake); 
+
+
+//Fonction qui agrandit le serpent une fois un fruit mangé de façon aléatoire
+void serpent_manger_fruit(struct serpent * snake);
 
 
 

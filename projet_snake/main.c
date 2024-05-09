@@ -1,5 +1,6 @@
 #include "Grille.h"
 #include "Serpent.h"
+#include "Fonctions_Jeu.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,33 +10,38 @@ int main(int argc, char *argv[])
 {	
 	srand(time(NULL));
 	
-	if(argc!=3)
+	if(argc!=5)
 	{
-		fprintf(stderr, "ARGUMENTS ATTENDUS: hauteur longueur\n");
+		fprintf(stderr, "4 ARGUMENTS ATTENDUS: hauteur, longueur, temps de délai désiré, mode de jeu\n");
+		fprintf(stderr, "MODES DE JEU DISPONIBLES:\n");
+		fprintf(stderr, "1 - Jeu à un serpent\n");
 		return EXIT_FAILURE;
 	}
 	
 	int n=atoi(argv[1]);
 	int m=atoi(argv[2]);
+	int delai=atoi(argv[3]);
+	int mode=atoi(argv[4]);
 
-	struct Grille * G=Grille_allouer(n,m);
-	Grille_vider(G);
-	Grille_tirage_fruit(G);
-	Grille_remplir(G);
+	if(mode!=1)
+	{
+		perror("Mode de jeu non reconnu");
+		exit(2);
+	}
 
-	Grille_redessiner(G);
 
-	
-	struct liste_s * liste=liste_creer;
-	struct serpent * snake = serpent_creer(0,0,liste);
-	
-	struct maillon * m1 = maillon_creer(1, 41);
-	struct maillon * m2 = maillon_creer(2, 45);
-	struct maillon * m3 = maillon_creer(3, 47);
+	if(mode==1)
+	{
+		//Creation de la grille et du serpent;
+		struct Grille * G=Grille_allouer(n,m);	
+		Grille_vider(G);
+		Grille_tirage_fruit(G);
+		
+		struct serpent * snake = serpent_creer(G->n/2,G->m/2);
 
-	liste_ajouter_maillon_debut(liste, m2);
-	liste_ajouter_maillon_debut(liste, m1);
-	liste_ajouter_maillon_fin(liste, m3);
+
+		jeu_1_serpent(delai, G, snake);
+	}
 	
 	return EXIT_SUCCESS;
 	
