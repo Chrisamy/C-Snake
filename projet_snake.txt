@@ -1,0 +1,191 @@
+Caractéristiques du code: 
+
+Grille.h : 
+	Structure de la grille : - Dimensions de la grille représentées par deux entiers n et m (int)
+				 - Tableau à trois dimensions (tableau à deux dimensions dont chaque 
+				 case est une chaîne de caractères )
+				 _ Coordonnées de la case ou un fruit sera genéré repésentées par
+				 deux entiers x et y.	
+				 
+	Déclaration des fonctions permettant de manipuler la grille: 
+		
+		- struct Grille * Grille_allouer(int n, int m) : Crée une grille de dimension n*m en
+		lui allouant de l'espace dans le tas.
+
+
+		- void Grille_vider(struct Grille * G) : Stock des espaces de couleur noir dans les
+		cases de la grille pour en faire le fond lors de l'affichage 
+
+
+		- void Grille_tirage_fruit(struct Grille * G) : tire au sorts des valeurs pour les
+		coordonnées x et y d'un fruit et les stocks dans une grille
+
+
+		- void Grille_remplir(struct Grille * G) : remplit la case de coordonnées x,y du
+		fruit par deux espaces de couleurs rouge (representant le fruit)
+		
+
+		- void Grille_desallouer(struct Grille ** G) : desalloue l'espace tenu par la grille
+		dans le tas et tout son contenu
+
+
+		- void Grille_redessiner(struct Grille * G) : Affichage de la grille en entourée 
+		d'un liseret fait d'espaces de couleur.
+
+
+void Grille_remplir_serpent(struct Grille * G, struct serpent * snake):
+
+
+Grille.c: definitions des fonctions 
+
+	struct Grille_allouer(int n, int m):
+		-Allocation dynamique d'une structure de type Grille avec "malloc(sizeof(struct grille))
+		tout en stockant son adresse dans un pointeur 'res'
+		-Initialistations des champs n et m de la structure avec les valeurs misent en
+		argument.
+		-Allocation dynamique de 'tab'; chaque ligne de la grille est d'abord allouée avec
+		malloc(sizeof(char **)*n). Ensuite, une boucle "for()" est utilisée pour allouer	
+		chaque colonne, et une deuxieme boucle pour les cases representés par des chaines
+		de caracteres de 8 cases; malloc(sizeof(char)*8)
+		-Les champs x et y sont initialisés à -1 pour indiquer qu'aucune position valide
+		n'a été assignée
+		-return le pointeur 'res' pointant vers la structure de type Grille allouée
+		
+	void Grille_vider(struct Grille * G):
+		-Deux boucles "for()" sont utilisées pour parcourir les lignes et les colonnes de
+		la grille et y stocker des espaces de couleur noir ("\33[00m  \0") avec la fonction
+		strcpy() de la bibliothèque string.h
+		
+	void Grille_tirage_fruit(struct Grille * G):
+		-Utilisation de la fonction rand() pour génèrer des nombres pseudos-aléatoires
+		entre 0 et n-1 pour x et 0 et m-1 pour y, qui seront stockés dans la structure
+		G de type Grille mise en paramètre, représentant les coordonnées du fruit de la
+		grille.
+		
+	void Grille_remplir(struct Grille * G):
+		-Verification que x et y n'ont pas leurs valeurs par defaut(-1), et donc que le
+		fruit a bien été positionné dans la grille
+		-Utilisation de "strcpy()" pour stocker la chaîne "\33[41m \0" dans G->tab[G->x][G->y] (stockage du fruit)
+		
+	void Grille_desallouer(struct Grille ** G):
+		-Utilisation de deux boucles "for()" pour parcourir l'ensemble des lignes et
+		colonnes de la grille G et à chaque itération utlise la fonction "free()"
+		pour d'abord liberer de l'espace à chaque case de la grille - Par la suite
+		chaque ligne de cette dernière - Et pour finir on utilise "free()" une dernière
+		fois libérer la mémoire du tableau 'tab' principal.
+		-Affectation de la valeur "NULL" au pointeur de la grille mise en paramètre. 
+		
+	void Grille_redessiner(struct Grille * G):
+		-À l'aide d'une double boucle "for()" chaque ligne et colonne de la grille est
+		parcourue, mais aussi ses bordures supérieure et inférieure
+		-Des conditions sont mises en places avec "if()" pour pouvoir gérer l'affichage
+		du liseret de couleur; si la ligne actuelle est la bordure supérieure ou inférieure 
+		des espaces de couleurs sont imprimés, sinon le contenu des cases du tableau
+		sont affichés.
+		
+	void Grille_remplir_serpent(struct Grille * G, struct serpent * snake):
+		
+		
+
+Serpent.h :
+
+	-Le fichier Liste_Section.h est inclu dans Serpent.h afin de pouvoir y utiliser des
+	liste chaînées.
+	
+	Structure du serpent: -coordonnées de la tête du serpent dans la grille représentées par
+				deux int (x,y)
+			      
+			      -Déclaration d'un struct de type liste du fichier "Liste_Sections"
+			      definissant une liste chaînée des sections qui composent le serpent
+			      
+			      
+	Déclaration des fonctions permettant de manipuler le serpent:
+	
+
+		- struct serpent * serpent_creer(int x, int y); Crée un nouveau serpent en lui
+		 allouant de l'espace dans le tas dont la tête a pour coordonnées x et y mis en	
+		 paramétres. 
+
+
+		- void serpent_detruire(struct serpent ** snake); Libère l'espace allouée au
+		 serpent et tout ses ségments.
+
+
+		- void serpent_manger_fruit(struct serpent * snake);
+	 	
+
+Serpent.c :
+
+	struct serpent * serpent_creer(int x, int y): 
+		-Allocation dynamique dans le tas d'un struct de type serpent avec malloc(sizeof(struct serpent))
+		tout en stockant son adresse dans un pointeur res
+		-Initialisation des champs x et y aux valeurs mis en paramétres
+		-Création d'une liste châinée représentant les segments du serpent en appelant la fonction
+		"liste_creer" de "Liste_Section.h"
+		-Création d'un maillon représentant la tête du serpent avec la fonction "maillon_creer()"
+		de taille 1 et de couleur "42"
+		-Ce maillon est ensuite ajouté au début de la liste avec "liste_ajouter_maillon_debut()"
+		-on retourne le pointeur 'res' qui pointe vers la structure serpent qu'on a crée.
+		
+	void serpent_detruire(struct serpent ** snake): 
+		-Vérifie si le pointeur snake de serpent n'est pas nul
+		-Appelle de la fonction "liste_detruire()" de "Liste_Section.h" pour detruire 
+		la liste des sections du serpent en passant l'adresse du pointeur de la liste en
+		parametre.
+		-Uilisation de "free()" pour liberer libérer la mémoire allouée pour la structure
+		passée en parametre
+		-Attribution de la valeur "NULL" à snake
+		
+	void serpent_manger_fruit(struct serpent * snake):
+
+Liste_Section.h :
+
+		Listes chaînées : 
+			Structure d'un maillon : - Sa taille
+						 - Sa couleur
+						 - adresse du maillon suivant 
+						 
+			Structure de la liste : - adresse du premier maillon de la liste
+						- adresse du dernier maillon de la liste
+						- taille de la liste (son nombre de maillons)
+						
+		--------* Déclarations des fonctions données sur moodle *-----
+
+Liste_Section.c :
+
+-----* Définitions des fonctions données sur moodle, avec les modifications demandées *-----
+
+Fonctions_Jeu.h :
+
+Fonctions_Jeu_1_serpent.c : 
+
+main.c:
+
+		
+		- Utilisation de "int argc, char "argv[]" pour permettre au programme de recevoir 
+		des arguments en ligne de commande, qui seront par la suite stockés dans	
+		des variables à l'aide de la fonction "atoi(argv[num arg])":
+			! Afin d'assurer le bon fonctionnement du programme en cas d'arguments
+			incorrects, un système d'erreurs à été mis en place avec des instructions
+			destinées à l'utilisateur sur les valeurs attendues.
+			
+		-Initialisation du générateur pseudo-aléatoire au début de la fonction main à 
+		l'aide de "srand(time(NULL))"
+		
+		-Vérification du mode de jeu spécifié en arugment à l'aide d'une instruction "if()"
+		et arrêt du programme si le mode de jeu n'est pas reconnu
+		
+	MODE 1:
+		
+		CREATION DE LA GRILLE: 
+		
+		 -Definition d'une structure G de type Grille de dimensions n et m passées en
+		arguments à l'aide de la fonction Grille_allouer()
+		
+		-Remplissage des cases de la Grille avec Grille_vider() par des espaces noir: 
+		un quadrilatère de fond noir de hauteur n et de longueur m est affiché
+		
+		-Generation pseudo-aléatoire d'un fruit dans G avec la fonction Grille_tirage_fruit()
+		
+		CREATION DU SERPENT: 
+			
