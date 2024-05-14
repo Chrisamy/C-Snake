@@ -50,41 +50,42 @@ void jeu_1_serpent(int delai, struct Grille * G, struct serpent * snake)
 					serpent_oblique(snake, HAUT);
 					snake->x --; //on fait "monter" la tete du serpent
 					break;
+
 				case KEY_DOWN:
 					serpent_oblique(snake, BAS);
 					snake->x ++; //on fait "descendre" la tete du serpent
 					break;
+
 				case KEY_LEFT:
 					serpent_oblique(snake, GAUCHE);
 					snake->y --; //on "decale vers la gauche" la tete du serpent
 					break;
+
 				case KEY_RIGHT:
 					serpent_oblique(snake, DROITE);
 					snake->y ++; //on "decale vers la droite" la tete du serpent
 					break;
 			}
 			
-			Grille_remplir_serpent(G,snake); 
+			if(!Grille_remplir_serpent(G,snake))
+			{
+				game_over=1;
+			}  
 
 
 			Grille_redessiner(G); // On redessine la grille après modifications
 
-	// D             E           B            U          G ----------------------------------------------------------
 	    	printf("\33[1E(Appuyez sur ECHAP pour quitter)\33[1E");
-	    	printf("DEBUG: G->n = %d        G->m = %d\33[1E", G->n, G->m);	
-	    	printf("snake->x = %d snake->y = %d\33[1E", snake->x, snake->y);	
-	    	struct maillon_mouv * m;
-	    	for(m=snake->mouvements->premier;m!=NULL; m=m->suivant)
-	    	{
-	    		printf("( %2d , %2d) : %d \33[1E", m->x, m->y, m->direction);
-	    	}
+	    	printf("SCORE ACTUEL: %d\33[1E", G->score);
 		}
+		
 		else
 		{
 			Grille_redessiner(G);
 			printf("Partie terminée!\33[1E");
 			printf("(Appuyez sur ECHAP pour quitter)\33[1E");
-
+			printf("SCORE FINAL : %d\33[1E", G->score);
+	    	
 		}
 
 		fflush(stdout); 

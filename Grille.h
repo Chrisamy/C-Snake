@@ -10,6 +10,8 @@ struct Grille{
 	 
 	int x;
 	int y; //coordonnées de la case contenant le fruit
+
+	int score;
 };
 
 //Prend en entrée deux entiers n et m ; retourne un pointeur sur une Grille possédant un tableau n*m alloué
@@ -31,6 +33,7 @@ void Grille_desallouer(struct Grille ** G);
 void Grille_redessiner(struct Grille * G);
 
 //Fonction qui remplit la grille renseignée avec un serpent
-void Grille_remplir_serpent(struct Grille * G, struct serpent * snake);
+//Renvoie 0 si le serpent s'est heurté à lui-même, 1 sinon
+int Grille_remplir_serpent(struct Grille * G, struct serpent * snake);
 
 #endif

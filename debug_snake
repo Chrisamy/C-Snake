@@ -1,0 +1,13 @@
+	    	A METTRE L.81 DANS FONCTIONS_JEU_1_SERPENT.c
+	    	
+	    	
+	    	printf("DEBUG: G->n = %d        G->m = %d\33[1E", G->n, G->m);	
+	    	printf("snake->x = %d snake->y = %d\33[1E", snake->x, snake->y);
+	    	printf("taille du snake: %d\33[1E", serpent_taille(snake) );	
+
+
+	    	struct maillon_mouv * m;
+	    	for(m=snake->mouvements->premier;m!=NULL; m=m->suivant)
+	    	{
+	    		printf("( %2d , %2d) : %d \33[1E", m->x, m->y, m->direction);
+	    	}

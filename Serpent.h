@@ -20,9 +20,14 @@ void serpent_detruire(struct serpent ** snake);
 //Fonction qui agrandit le serpent une fois un fruit mangé de façon aléatoire
 void serpent_manger_fruit(struct serpent * snake);
 
+//Fonction qui renvoie le nombre total de cases occupées par le serpent;
+int serpent_taille(struct serpent * snake);
+
 //Fonction qui rajoute au champ liste_mouv une bifurcation
 void serpent_oblique(struct serpent * snake, int direction);
 
+//Fonction qui renvoie la couleur de la n-eme case du serpent en partant de la tête
+int serpent_couleur_case_n(struct serpent * snake, int n);
 
 
 #endif

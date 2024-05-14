@@ -45,38 +45,45 @@ int liste_mouv_est_vide(const struct liste_mouv *l)
 }
 
 //Insertion du maillon d'adresse m à la fin de la liste d'adresse l
-void liste_mouv_ajouter_maillon_fin(struct liste_mouv *l, struct maillon_mouv *m)
+void liste_mouv_ajouter_maillon_debut(struct liste_mouv *l, struct maillon_mouv *m)
 {
-  	m->suivant = NULL;
-  	
-  	if (liste_mouv_est_vide(l)) 
-  	{
-    		l->premier = m;
-  	}
-  	else {
-  		l->dernier->suivant = m;
-  	}
-  	l->dernier = m;
+	if(liste_mouv_est_vide(l))
+	{
+		l->dernier = m;
+	}
+	m->suivant=l->premier;
+  	l->premier = m;
   	++l->taille;
 }
 
-//Extraction du premier maillon de la liste d'adresse l et renvoi de son adresse
-struct maillon_mouv * liste_mouv_extraire_maillon_debut(struct liste_mouv *l)
+//Extraction du dernier maillon de la liste d'adresse l et renvoi de son adresse
+struct maillon_mouv *liste_mouv_extraire_maillon_fin(struct liste_mouv *l) 
 {
-	struct maillon_mouv * m = l->premier;
-	if(m!=NULL)
-	{
-		l->premier=m->suivant;
-		--l->taille;
-		if(liste_mouv_est_vide(l))
-		{
-			l->dernier=NULL;
-		}
-
-		m->suivant=NULL;
-	}
-
-	return  m;
+  	struct maillon_mouv *m = l->premier, *res;
+  	if (m == NULL) 
+  	{
+  	  	return m; 
+  	}	
+  	
+  	--l->taille;
+  	
+  	if (m->suivant == NULL) 
+  	{
+    		l->premier = NULL;
+    		l->dernier = NULL;
+    		return m;
+  	}
+  	
+  	while (m->suivant->suivant != NULL) 
+  	{
+    		m = m->suivant;
+  	}
+  	
+  	l->dernier = m;
+  	res = m->suivant;
+  	m->suivant = NULL;
+  		
+  	return res;
 }
 
 //Libération de l'espace occupé par la liste l et ses maillons
@@ -86,7 +93,7 @@ void liste_mouv_detruire(struct liste_mouv **l)
 	{
 		while(!liste_mouv_est_vide(*l))
 		{
-			struct maillon_mouv * m = liste_mouv_extraire_maillon_debut(*l);
+			struct maillon_mouv * m = liste_mouv_extraire_maillon_fin(*l);
 			maillon_mouv_detruire(&m);
 		}
 		free(*l);
