@@ -32,8 +32,4 @@ void Grille_desallouer(struct Grille ** G);
 //Fonction affichant la grille entourée par un liseret de couleur
 void Grille_redessiner(struct Grille * G);
 
-//Fonction qui remplit la grille renseignée avec un serpent
-//Renvoie 0 si le serpent s'est heurté à lui-même, 1 sinon
-int Grille_remplir_serpent(struct Grille * G, struct serpent * snake);
-
 #endif

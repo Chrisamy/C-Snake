@@ -14,7 +14,8 @@ int main(int argc, char *argv[])
 	{
 		fprintf(stderr, "4 ARGUMENTS ATTENDUS: hauteur, longueur, temps de délai désiré, mode de jeu\n");
 		fprintf(stderr, "MODES DE JEU DISPONIBLES:\n");
-		fprintf(stderr, "1 - Jeu à un serpent\n");
+		fprintf(stderr, "1 - Jeu à un serpent avec bordures\n");
+		fprintf(stderr, "1 - Jeu à un serpent sans bordures\n");
 		return EXIT_FAILURE;
 	}
 	
@@ -23,7 +24,7 @@ int main(int argc, char *argv[])
 	int delai=atoi(argv[3]);
 	int mode=atoi(argv[4]);
 
-	if(mode!=1)
+	if((mode!=1)&&(mode!=2))
 	{
 		perror("Mode de jeu non reconnu");
 		exit(2);
@@ -31,23 +32,26 @@ int main(int argc, char *argv[])
 	}
 
 
+	//Creation de la grille et du serpent;
+	struct Grille * G=Grille_allouer(n,m);	
+	Grille_vider(G);
+	Grille_tirage_fruit(G);
+	Grille_remplir(G);
+	
+	struct serpent * snake = serpent_creer(G->n/2,G->m/2);
+
 	if(mode==1)
 	{
-		//Creation de la grille et du serpent;
-		struct Grille * G=Grille_allouer(n,m);	
-		Grille_vider(G);
-		Grille_tirage_fruit(G);
-		Grille_remplir(G);
-		
-		struct serpent * snake = serpent_creer(G->n/2,G->m/2);
-
-
 		jeu_1_serpent(delai, G, snake);
-
-
-		Grille_desallouer(&G);
-		serpent_detruire(&snake);
 	}
+	
+	if(mode==2)
+	{
+		jeu_2_serpent(delai, G, snake);
+	}
+
+	Grille_desallouer(&G);
+	serpent_detruire(&snake);
 	
 	return EXIT_SUCCESS;
 	
