@@ -15,17 +15,18 @@ Grille.h :
 		lui allouant de l'espace dans le tas.
 
 
-		- void Grille_vider(struct Grille * G) : Stock des espaces de couleur noir dans les
-		cases de la grille pour en faire le fond lors de l'affichage 
+		- void Grille_vider(struct Grille * G) : Stocke des espaces de couleur "noire" (le code
+		utilisé correspond à la couleur de fond par défaut) dans les cases de la grille pour en
+		faire le fond lors de l'affichage 
 
 
-		- void Grille_tirage_fruit(struct Grille * G) : tire au sorts des valeurs pour les
-		coordonnées x et y d'un fruit et les stocks dans une grille
+		- void Grille_tirage_fruit(struct Grille * G) : tire au sort des valeurs pour les
+		coordonnées x et y d'un fruit et les stocke dans une grille
 
 
-		- void Grille_remplir(struct Grille * G) : remplit la case de coordonnées x,y du
-		fruit par deux espaces de couleurs rouge (representant le fruit)
-		
+		- void Grille_remplir(struct Grille * G) : remplit la case de coordonnées x,y de la grile
+		par un fruit représenté par deux espaces de couleurs rouge 
+
 
 		- void Grille_desallouer(struct Grille ** G) : desalloue l'espace tenu par la grille
 		dans le tas et tout son contenu
@@ -56,7 +57,7 @@ Grille.c: definitions des fonctions
 		
 	void Grille_vider(struct Grille * G):
 		-Deux boucles "for()" sont utilisées pour parcourir les lignes et les colonnes de
-		la grille et y stocker des espaces de couleur noir ("\33[00m  \0") avec la fonction
+		la grille et y stocker des espaces "de couleur noire" ("\33[00m  \0") avec la fonction
 		strcpy() de la bibliothèque string.h
 		
 	void Grille_tirage_fruit(struct Grille * G):
@@ -68,7 +69,8 @@ Grille.c: definitions des fonctions
 	void Grille_remplir(struct Grille * G):
 		-Verification que x et y n'ont pas leurs valeurs par defaut(-1), et donc que le
 		fruit a bien été positionné dans la grille
-		-Utilisation de "strcpy()" pour stocker la chaîne "\33[41m \0" dans G->tab[G->x][G->y] (stockage du fruit)
+		-Utilisation de "strcpy()" pour stocker la chaîne "\33[41m \0" dans G->tab[G->x][G->y]
+		(stockage du fruit)
 		
 	void Grille_desallouer(struct Grille ** G):
 		-Utilisation de deux boucles "for()" pour parcourir l'ensemble des lignes et
@@ -80,7 +82,7 @@ Grille.c: definitions des fonctions
 		
 	void Grille_redessiner(struct Grille * G):
 		-À l'aide d'une double boucle "for()" chaque ligne et colonne de la grille est
-		parcourue, mais aussi ses bordures supérieure et inférieure
+		parcourue, mais aussi ses bordures supérieures et inférieures
 		-Des conditions sont mises en places avec "if()" pour pouvoir gérer l'affichage
 		du liseret de couleur; si la ligne actuelle est la bordure supérieure ou inférieure 
 		des espaces de couleurs sont imprimés, sinon le contenu des cases du tableau
@@ -97,18 +99,18 @@ Grille.c: definitions des fonctions
 			incrementé
 			la fonction "Grille_tirage_fruit(G)" est appelée, afin de générer un 
 			nouveau fruit; ainsi que la fonction "serpent_manger_fruit(snake)" qui 		
-			agrandis le serpent après avoir mangé le fruit. 
+			agrandit le serpent après avoir mangé le fruit. 
 		- Remplissage de la grille par la couleur de la n-eme case du serpent en partant 
 		de la tête
 		
-		-On verifie si la taille du serpent n'est pas reduit à sa tête à l'aide d'un if()
+		-On verifie si la taille du serpent n'est pas réduite à sa tête à l'aide d'un if()
 		
 		-On initialise m au mouvement le plus recent de la liste des mouvements du serpent
 		
 		-Avec une boucle "for()" on parcourt chaque section du serpent à partir de sa tête
 		
 		-On pose un switch sur la direction la plus récente du serpent, et les coordonnées 
-		cibles sont mis à jour en fonction du mouvement, afin de représenter la prochaine
+		cibles sont mises à jour en fonction du mouvement, afin de représenter la prochaine
 		position de la section du serpent. 
 		
 		-On effectue ensuite deux tests: 
@@ -124,7 +126,8 @@ Grille.c: definitions des fonctions
 		
 		-Une fois que la boucle est passée sur toutes les sections du serpent(on verifie)
 		que la prochaine est NULL) les mouv restants de la liste des mouvements sont
-		supprimés
+		supprimés. En effet, la queue du serpent les ayant dépassés, ils ne seront plus jamais
+		utilisés.
 		
 
 		
@@ -138,7 +141,7 @@ Serpent.h :
 				deux int (x,y)
 			      
 			      -Déclaration d'un struct de type liste du fichier "Liste_Sections"
-			      definissant une liste chaînée des sections qui composent le serpent
+				definissant une liste chaînée des sections qui composent le serpent
 			      
 			      -Déclaration d'un struct de type liste_mouv de "Liste_Mouvements"
 				definissant une liste chaînée des différentes bifurcations du
@@ -154,16 +157,17 @@ Serpent.h :
 
 
 		- void serpent_detruire(struct serpent ** snake); Libère l'espace allouée au
-		 serpent et tout ses ségments.
+		 serpent.
 
 
 		- void serpent_manger_fruit(struct serpent * snake); Agrandit la taille du serpent
-		snake (aleatoirement) mit en paramétre après avoir manger un fruit. 
+		snake mis en paramétre après avoir mangé un fruit. Le serpent grandit d'une "case"
+		de couleur générée aléatoirement
 
 		-int serpent_taille(struct serpent * snake); Renvoie le nombre de cases occupées
-		par le serpent
+		par le serpent (somme de la taille de chaque section)
 	
-		- void serpent_oblique(struct serpent * snake, int direction); Mets à jour la
+		- void serpent_oblique(struct serpent * snake, int direction); Met à jour la
 		direction du serpent en ajoutant un nouveau maillon de mouv à sa liste de mouv
 		dans le cas où l'utilisateur déplace le serpent
 
@@ -176,27 +180,31 @@ Serpent.c :
 	struct serpent * serpent_creer(int x, int y): 
 		-Allocation dynamique dans le tas d'un struct de type serpent avec malloc(sizeof(struct serpent))
 		tout en stockant son adresse dans un pointeur res
-		-Initialisation des champs x et y aux valeurs mis en paramétres
-		-Création d'une liste châinée représentant les segments du serpent en appelant la fonction
+		-Initialisation des champs x et y aux valeurs mises en paramétres
+		-Création d'une liste châinée représentant les secctions du serpent en appelant la fonction
 		"liste_creer" de "Liste_Section.h"
 		-Création d'un maillon représentant la tête du serpent avec la fonction "maillon_creer()"
 		de taille 1 et de couleur "42"
 		-Ce maillon est ensuite ajouté au début de la liste avec "liste_ajouter_maillon_debut()"
-		-on retourne le pointeur 'res' qui pointe vers la structure serpent qu'on a crée.
+		-on retourne le pointeur 'res' qui pointe vers la structure serpent qu'on a créée.
 		
 	void serpent_detruire(struct serpent ** snake): 
-		-Vérifie si le pointeur snake de serpent n'est pas nul
-		-Appelle de la fonction "liste_detruire()" de "Liste_Section.h" pour detruire 
+		-Vérifie si le pointeur snake de serpent n'est pas NULL
+		-Appelle de la fonction "liste_section_detruire()" de "Liste_Section.h" pour detruire 
 		la liste des sections du serpent en passant l'adresse du pointeur de la liste en
-		parametre.
+		parametre. De même pour la liste des mouvements.
 		-Uilisation de "free()" pour liberer libérer la mémoire allouée pour la structure
 		passée en parametre
 		-Attribution de la valeur "NULL" à snake
 		
 	void serpent_manger_fruit(struct serpent * snake): 
+		-Une couleur aléatoire est générée.
+		SI LA COULEUR EST CELLE DE LA DERNIERE SECTION:
+		-On incrémente la taille de la dernière section
+		SINON:
 		-Création d'un nouveau maillon de section m à l'aide de la fonction
-		"maillon_section_creer()" avec une taille aléatoire entre 1 et 5 et une couleur
-		aléatoire entre 41 et 47
+		"maillon_section_creer()" avec une taille de 1 et une couleur
+		aléatoire.
 		-Ce nouveau maillon m est ensuite ajouté à la fin de la liste des sections du
 		serpent à l'aide de la fonction "liste_section_ajouter_maillon_fin()"
 
@@ -214,7 +222,7 @@ Serpent.c :
 			
 	int serpent_couleur_case_n(struct serpent * snake, int n):
 		-Incrémentation de n pour pouvoir traiter la bonne case.
-		-Si le numéro de case n est superieure à la taille du serpent, donc si la case n
+		-Si le numéro de case n est superieur à la taille du serpent, donc si la case n
 		n'existe pas, la fonction est arrêtée
 		-Initialisation d'un pointeur de section qui pointe vers le premier maillon
 		de la liste des section du serpent ainsi que d'un int pos initialisé à la taille
@@ -223,7 +231,7 @@ Serpent.c :
 		position n ou la dépasser
 			-Nous avançons à chaque itération vers le maillon suivant avec 
 			m=m->suivant tout en ajoutant la taille du maillon actuelle à pos
-			-une fois que pos dépasse ou égal n nous sortons de la boucle car nous 
+			-une fois que pos dépasse ou égale n nous sortons de la boucle car nous 
 			avons trouvé la section du serpent cherchée
 		-On return la couleur contenu dans m, qui pointe vers la section désirée
 
@@ -283,7 +291,7 @@ void liste_mouv_detruire(struct liste_mouv **l);
 liste_Mouvement.c : 
 
   --------* Pratiquement la même chose que Liste_Section avec quelques modifications pour pouvoir
-	manipuler les données spécifiques à elle *-------
+	manipuler les données spécifiques à la structure. *-------
 
 Fonctions_Jeu.h :
 
@@ -305,7 +313,7 @@ Fonctions_Jeu_1_serpent.c :
 			
 		-Initialisation de ncruses: 
 			initscr(): Initialisation de l'environnement de la fenêtre
-			raw(): Rends les caractères saisis directement disponible 
+			raw(): Rend les caractères saisis directement disponibles
 			keypad(stdscr, TRUE): Activation de la prise en charge des touches
 			spéciales
 			noecho(): Désactivation de l'affichage des caractères saisis par
@@ -393,7 +401,7 @@ main.c:
 		 -Definition d'une structure G de type Grille de dimensions n et m passées en
 		arguments à l'aide de la fonction Grille_allouer()
 		
-		-Remplissage des cases de la Grille avec Grille_vider() par des espaces noir: 
+		-Remplissage des cases de la Grille avec Grille_vider() par des espaces noirs: 
 		un quadrilatère de fond noir de hauteur n et de longueur m est affiché
 		
 		-Generation pseudo-aléatoire des coordonnées d'un fruit dans G avec la fonction 
