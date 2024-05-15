@@ -15,7 +15,7 @@ int main(int argc, char *argv[])
 		fprintf(stderr, "4 ARGUMENTS ATTENDUS: hauteur, longueur, temps de délai désiré, mode de jeu\n");
 		fprintf(stderr, "MODES DE JEU DISPONIBLES:\n");
 		fprintf(stderr, "1 - Jeu à un serpent avec bordures\n");
-		fprintf(stderr, "1 - Jeu à un serpent sans bordures\n");
+		fprintf(stderr, "2 - Jeu à un serpent sans bordures\n");
 		return EXIT_FAILURE;
 	}
 	
