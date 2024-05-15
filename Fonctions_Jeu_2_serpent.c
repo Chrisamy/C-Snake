@@ -79,17 +79,6 @@ void jeu_2_serpent(int delai, struct Grille * G, struct serpent * snake)
 	    	
 		}
 
-printf("DEBUG: G->n = %d        G->m = %d\33[1E", G->n, G->m);	
-	    	printf("snake->x = %d snake->y = %d\33[1E", snake->x, snake->y);
-	    	printf("taille du snake: %d\33[1E", serpent_taille(snake) );	
-
-
-	    	struct maillon_mouv * m;
-	    	for(m=snake->mouvements->premier;m!=NULL; m=m->suivant)
-	    	{
-	    		printf("( %2d , %2d) : %d \33[1E", m->x, m->y, m->direction);
-	    	}
-
 		fflush(stdout); 
 
 	} while(ch!=27);
@@ -106,8 +95,6 @@ printf("DEBUG: G->n = %d        G->m = %d\33[1E", G->n, G->m);
 int Jeu2_afficher_serpent(struct Grille * G, struct serpent * snake)
 {
 	int i;
-	int x_cible=snake->x;
-	int y_cible=snake->y;
 	int x_max=G->n; //indice maximal possible pour x dans la grille + 1
 	int y_max=G->m; //indice maximal possible pour y dans la grille + 1
 
@@ -121,6 +108,10 @@ int Jeu2_afficher_serpent(struct Grille * G, struct serpent * snake)
 	if(snake->x==x_max) snake->x = 0;
 	if(snake->y==y_max) snake->y = 0;
 
+
+	int x_cible=snake->x;
+	int y_cible=snake->y;
+	
 	//Test: le serpent est-il sur le fruit?
 	if((snake->x == G->x) && (snake->y == G->y))
 	{
@@ -152,7 +143,7 @@ int Jeu2_afficher_serpent(struct Grille * G, struct serpent * snake)
 					x_cible --;
 					break;
 
-					case GAUCHE:
+				case GAUCHE:
 					y_cible ++;
 					break;
 
