@@ -36,10 +36,6 @@ Grille.h :
 		d'un liseret fait d'espaces de couleur.
 
 
-		- void Grille_remplir_serpent(struct Grille * G, struct serpent * snake): Remplit
-		la grille d'un serpent
-
-
 Grille.c: definitions des fonctions 
 
 	struct Grille_allouer(int n, int m):
@@ -87,51 +83,10 @@ Grille.c: definitions des fonctions
 		du liseret de couleur; si la ligne actuelle est la bordure supérieure ou inférieure 
 		des espaces de couleurs sont imprimés, sinon le contenu des cases du tableau
 		sont affichés.
-		
-	void Grille_remplir_serpent(struct Grille * G, struct serpent * snake):
-		-Initialisation d'un type maillon_section m qui sera utilisée pour l'affichage
-		temp
-		-Verification que les coordonnées du serpent sont bien dans les limites de la
-		grille par un "if()" 
-		-Verification à l'aide d'un "if()" de la collision de la tête du serpent avec le
-		fruit en comparant les coordonnées x et y des deux structures.
-			-> Si la condition est verifié le score du joueur dans le struct G est 
-			incrementé
-			la fonction "Grille_tirage_fruit(G)" est appelée, afin de générer un 
-			nouveau fruit; ainsi que la fonction "serpent_manger_fruit(snake)" qui 		
-			agrandit le serpent après avoir mangé le fruit. 
-		- Remplissage de la grille par la couleur de la n-eme case du serpent en partant 
-		de la tête
-		
-		-On verifie si la taille du serpent n'est pas réduite à sa tête à l'aide d'un if()
-		
-		-On initialise m au mouvement le plus recent de la liste des mouvements du serpent
-		
-		-Avec une boucle "for()" on parcourt chaque section du serpent à partir de sa tête
-		
-		-On pose un switch sur la direction la plus récente du serpent, et les coordonnées 
-		cibles sont mises à jour en fonction du mouvement, afin de représenter la prochaine
-		position de la section du serpent. 
-		
-		-On effectue ensuite deux tests: 
-			Si la section du serpent de l'iteration actuelle se trouve sur une case de	
-			bifurcation on passe à la prochaine direction de mouvement dans la
-			séquence
-			
-			Si la section actuelle du serpent se heurte à la tête la fonction return 0
-			et le jeu est terminé
-			
-		-On récupére la couleur de la section du serpent à l'aide de	
-		serpent_couleur_case_n et on met à jour la grille à la position cible
-		
-		-Une fois que la boucle est passée sur toutes les sections du serpent(on verifie)
-		que la prochaine est NULL) les mouv restants de la liste des mouvements sont
-		supprimés. En effet, la queue du serpent les ayant dépassés, ils ne seront plus jamais
-		utilisés.
-		
 
-		
+	
 
+	
 Serpent.h :
 
 	-Le fichier Liste_Section.h est inclu dans Serpent.h afin de pouvoir y utiliser des
@@ -297,7 +252,16 @@ Fonctions_Jeu.h :
 
 	-----* Contient les entêtes des fonctions de gestion des modes de jeux *-----
 	
-	-void jeu_1_serpent(int delai, struct Grille * G, struct serpent * snake): PARTIE 1
+	- void jeu_1_serpent(int delai, struct Grille * G, struct serpent * snake): JEU DE BASE
+	
+	- void Jeu1_afficher_serpent(struct Grille * G, struct serpent * snake): Remplit
+		la grille d'un serpent.
+
+	- void jeu_2_serpent(int delai, struct Grille * G, struct serpent * snake): VARIANTE 
+	
+	- void Jeu2_afficher_serpent(struct Grille * G, struct serpent * snake): Remplit
+		la grille d'un serpent
+
 
 Fonctions_Jeu_1_serpent.c : 
 	void jeu_1_serpent(int delai, struct Grille * G, struct serpent * snake) : 
@@ -377,7 +341,173 @@ Fonctions_Jeu_1_serpent.c :
 		-Utilisation de fflush(stdout) pour s'assurer qu'il n'y ai pas de délai
 		d'affichage des messages et mises à jours de l'écran à l'utilisateur 
 
-		-Appelle de la fonction "endwin()" pour restaurer l'état normal du terminal
+		-Appel de la fonction "endwin()" pour restaurer l'état normal du terminal
+
+	void Jeu1_afficher_serpent(struct Grille * G, struct serpent * snake):
+		-Initialisation d'un type maillon_section m qui sera utilisée pour l'affichage
+		temp
+		-Verification que les coordonnées du serpent sont bien dans les limites de la
+		grille par un "if()" 
+		-Verification à l'aide d'un "if()" de la collision de la tête du serpent avec le
+		fruit en comparant les coordonnées x et y des deux structures.
+			-> Si la condition est verifié le score du joueur dans le struct G est 
+			incrementé
+			la fonction "Grille_tirage_fruit(G)" est appelée, afin de générer un 
+			nouveau fruit; ainsi que la fonction "serpent_manger_fruit(snake)" qui 		
+			agrandit le serpent après avoir mangé le fruit. 
+		- Remplissage de la grille par la couleur de la n-eme case du serpent en partant 
+		de la tête
+		
+		-On verifie si la taille du serpent n'est pas réduite à sa tête à l'aide d'un if()
+		
+		-On initialise m au mouvement le plus recent de la liste des mouvements du serpent
+		
+		-Avec une boucle "for()" on parcourt chaque section du serpent à partir de sa tête
+		
+		-On pose un switch sur la direction la plus récente du serpent, et les coordonnées 
+		cibles sont mises à jour en fonction du mouvement, afin de représenter la prochaine
+		position de la section du serpent. 
+		
+		-On effectue ensuite deux tests: 
+			Si la section du serpent de l'iteration actuelle se trouve sur une case de	
+			bifurcation on passe à la prochaine direction de mouvement dans la
+			séquence
+			
+			Si la section actuelle du serpent se heurte à la tête la fonction return 0
+			et le jeu est terminé
+			
+		-On récupére la couleur de la section du serpent à l'aide de	
+		serpent_couleur_case_n et on met à jour la grille à la position cible
+		
+		-Une fois que la boucle est passée sur toutes les sections du serpent(on verifie)
+		que la prochaine est NULL) les mouv restants de la liste des mouvements sont
+		supprimés. En effet, la queue du serpent les ayant dépassés, ils ne seront plus jamais
+		utilisés.
+		
+
+		
+
+Fonctions_Jeu_2_serpent.c : 
+	void jeu_2_serpent(int delai, struct Grille * G, struct serpent * snake) : 
+		-Initialisation de variables utilisées pour capturer les entrées de l'utilisateur
+		ainsi que le contrôle du déroulement du jeu: -ch: stock la touche pressée par
+								l'utilisateur	
+							     -ch_dern: stock la dernière touche
+							     entrée(pour continuer le mouv) dans
+							     la même direction
+							     -game_over: indique l'état du jeu
+								(fini ou pas)
+		
+			
+		-Initialisation de ncruses: 
+			initscr(): Initialisation de l'environnement de la fenêtre
+			raw(): Rend les caractères saisis directement disponibles
+			keypad(stdscr, TRUE): Activation de la prise en charge des touches
+			spéciales
+			noecho(): Désactivation de l'affichage des caractères saisis par
+			l'utilisateur
+		-Utilisation d'une boule "do while" pour assurer l'execution du programme
+		jusqu'à ce que l'utilisateur entre la touche Echap
+		-Utilisation de la fonction "getch()" pour lire la touche entrée par l'utilisateur
+		et la stocker dans la varible ch; si aucune touche n'est appuyée getch() retourne
+		-1
+			-Si ch diffère de -1:
+			Le code de la dernière touche entrée est sauvegardé dans ch_dern
+			
+		-À l'aide de deux printf on va venir effacer le contenu de l'écran et ramener le
+		curseur en haut à gauche -> en effacant les anciennes positions avant de les
+		redessiner on fluidifie le mouvement du serpent. 
+		-On efface le serpent de la grille G à l'aide de la fonction "Grille_Vider()"
+		-On remplit G d'un fruit avec la fonction "Grille_remplir()"
+		-On verifie si le jeu n'est pas encore terminé avec un "if()" qui verifie que
+		la variable game_over vaut 0 pour pouvoir continuer le jeu
+		
+		---* DÉPLACEMENT DU SERPENT *---
+		
+		-On gére les differents cas d'entrées utilisateur à l'aide d'un switch sur ch_den:
+			-KEY_UP: 
+				-On appelle la fonction "serpent_oblique()" pour enregistrer le 	
+				mouv
+				vers le haut
+				-On décrémente x pour aller à la ligne précédente et faire monter
+				la tête du serpent
+			-KEY_DOWN:
+				-On appelle la fonction "serpent_oblique()" pour enregistrer le 	
+				mouv
+				vers le bas
+				-On incrémente x pour aller à la ligne suivante et faire descendre
+				la tête du serpent
+			-KEY_LEFT: 
+				-On appelle la fonction "serpent_oblique()" pour enregistrer le 	
+				mouv
+				vers la gauche
+				-On décrémente y pour aller à la ligne précédente et faire tourner
+				la tête du serpent vers la gauche
+			-KEY_RIGHT:
+				-On appelle la fonction "serpent_oblique()" pour enregistrer le 											
+				mouv
+				vers la droite
+				-On incrémente y pour aller à la ligne suivante et faire tourner
+				la tête du serpent vers la droite
+				
+		-On appelle la fonction "Grille_remplir_serpent()" pour mettre à jour la grille
+		avec la nouvelle position du serpent et vérifier si aucune condition de fin de jeu
+		n'a été verifie; sinon game_over=1 et le jeu se termine.
+		
+		-Appel de la fonction "Grille_redessiner" pour redessiner la grille après les
+		modifications
+		
+		-Affichage des messages informatifs du jeu 
+		
+		-Utilisation de fflush(stdout) pour s'assurer qu'il n'y ai pas de délai
+		d'affichage des messages et mises à jours de l'écran à l'utilisateur 
+
+		-Appel de la fonction "endwin()" pour restaurer l'état normal du terminal
+
+	void Jeu2_afficher_serpent(struct Grille * G, struct serpent * snake):
+		-Initialisation d'un type maillon_section m qui sera utilisée pour l'affichage
+		temp
+		-Verification que les coordonnées de la tête sont bien dans les limites de la
+		grille par des "if()". Sinon, on modifie ses coordonnées.
+		-Verification à l'aide d'un "if()" de la collision de la tête du serpent avec le
+		fruit en comparant les coordonnées x et y des deux structures.
+			-> Si la condition est verifié le score du joueur dans le struct G est 
+			incrementé
+			la fonction "Grille_tirage_fruit(G)" est appelée, afin de générer un 
+			nouveau fruit; ainsi que la fonction "serpent_manger_fruit(snake)" qui 		
+			agrandit le serpent après avoir mangé le fruit. 
+		- Remplissage de la grille par la couleur de la n-eme case du serpent en partant 
+		de la tête
+		
+		-On verifie si la taille du serpent n'est pas réduite à sa tête à l'aide d'un if()
+		
+		-On initialise m au mouvement le plus recent de la liste des mouvements du serpent
+		
+		-Avec une boucle "for()" on parcourt chaque section du serpent à partir de sa tête
+		
+		-On pose un switch sur la direction la plus récente du serpent, et les coordonnées 
+		cibles sont mises à jour en fonction du mouvement, afin de représenter la prochaine
+		position de la section du serpent. 
+		
+		-On effectue ensuite deux tests: 
+			Si la section du serpent de l'iteration actuelle se trouve sur une case de	
+			bifurcation on passe à la prochaine direction de mouvement dans la
+			séquence
+			
+			Si la section actuelle du serpent se heurte à la tête la fonction return 0
+			et le jeu est terminé
+			
+		-On récupére la couleur de la section du serpent à l'aide de	
+		serpent_couleur_case_n et on met à jour la grille à la position cible
+		
+		-Une fois que la boucle est passée sur toutes les sections du serpent(on verifie)
+		que la prochaine est NULL) les mouv restants de la liste des mouvements sont
+		supprimés. En effet, la queue du serpent les ayant dépassés, ils ne seront plus jamais
+		utilisés.
+		
+
+		
+
 main.c:
 
 		
@@ -393,8 +523,6 @@ main.c:
 		
 		-Vérification du mode de jeu spécifié en arugment à l'aide d'une instruction "if()"
 		et arrêt du programme si le mode de jeu n'est pas reconnu
-		
-	MODE 1:
 		
 		CREATION DE LA GRILLE: 
 		
@@ -416,8 +544,8 @@ main.c:
 		-Création du serpent snake en appelant la fonction "serpent_creer()" qui intialise
 		la position de sa tête au centre de la grille
 		
-		-Execution du mode de jeu avec "jeu_1_serpent(delai, G, snake)" prenant en
-		paramétre le temps de délai désiré, la grille G du jeu, ainsi que le serpent Snake
+		-Execution du mode de jeu avec "jeu_1_serpent(delai, G, snake)" ou "jeu_2_serpent(delai, G, 			snake)" prenant en paramétre le temps de délai désiré, la grille G du jeu, ainsi que le
+		serpent Snake, en fonction du mode choisi.
 
 		-À la fin du jeu la mémoire tenue dans le tas par la grille et le serpent est
 		libérée par les fonctions "Grille_desallouer()" et "serpent_detruire()".
